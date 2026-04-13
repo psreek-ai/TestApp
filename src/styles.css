@@ -1,15 +1,46 @@
 :root {
   --bg: #f4f7fb;
   --panel: #ffffff;
+  --panel-soft: #f9fbff;
   --ink: #1c2541;
   --ink-soft: #5a6a85;
   --accent: #3a86ff;
   --accent-dark: #2563eb;
+  --accent-soft: #e7f0ff;
+  --accent-softer: #eef4ff;
   --ok: #2ecc71;
   --bad: #e74c3c;
   --border: #e3e8f0;
+  --instr-bg: #fff8e1;
+  --instr-border: #ffe082;
+  --instr-ink: #7a5b00;
+  --option-bg: #ffffff;
+  --option-hover: #f5f9ff;
+  --disabled: #c5d3e8;
   --radius: 14px;
   --shadow: 0 2px 10px rgba(28, 37, 65, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1622;
+  --panel: #1a2333;
+  --panel-soft: #141c2a;
+  --ink: #e6edf7;
+  --ink-soft: #8b9bb4;
+  --accent: #60a5fa;
+  --accent-dark: #3b82f6;
+  --accent-soft: #1e3a5f;
+  --accent-softer: #18304d;
+  --ok: #34d399;
+  --bad: #f87171;
+  --border: #2a3648;
+  --instr-bg: #2a2410;
+  --instr-border: #4a3f18;
+  --instr-ink: #f0d77a;
+  --option-bg: #1e2838;
+  --option-hover: #253249;
+  --disabled: #374151;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +69,31 @@ body {
 .header h1 {
   margin: 0;
   font-size: 28px;
-  color: var(--accent-dark);
+  color: var(--accent);
+}
+
+.header-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.theme-toggle {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
 }
 .subtitle {
   margin: 4px 0 0;
@@ -81,7 +136,8 @@ body {
   border-radius: 8px;
   border: 1px solid var(--border);
   font-size: 15px;
-  background: white;
+  background: var(--panel);
+  color: var(--ink);
 }
 
 .subtest-grid {
@@ -91,8 +147,9 @@ body {
 }
 .subtest-card {
   text-align: left;
-  background: #f9fbff;
+  background: var(--panel-soft);
   border: 2px solid var(--border);
+  color: inherit;
   border-radius: var(--radius);
   padding: 16px;
   cursor: pointer;
@@ -142,7 +199,7 @@ body {
   font-size: 14px;
 }
 .history li:last-child { border-bottom: none; }
-.h-score { font-weight: 600; color: var(--accent-dark); }
+.h-score { font-weight: 600; color: var(--accent); }
 .h-date { color: var(--ink-soft); }
 
 .link {
@@ -170,11 +227,12 @@ body {
   border-radius: 10px;
   padding: 6px 12px;
   font-weight: 600;
+  color: var(--ink);
 }
 .instructions {
-  background: #fff8e1;
-  border: 1px solid #ffe082;
-  color: #7a5b00;
+  background: var(--instr-bg);
+  border: 1px solid var(--instr-border);
+  color: var(--instr-ink);
   padding: 10px 14px;
   border-radius: 10px;
   margin-bottom: 14px;
@@ -202,8 +260,8 @@ body {
   flex-wrap: wrap;
 }
 .stem-word {
-  background: #eef4ff;
-  color: var(--accent-dark);
+  background: var(--accent-softer);
+  color: var(--accent);
   padding: 8px 16px;
   border-radius: 10px;
   font-weight: 600;
@@ -218,7 +276,7 @@ body {
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
-  background: white;
+  background: var(--option-bg);
   border: 2px solid var(--border);
   border-radius: 12px;
   cursor: pointer;
@@ -227,10 +285,10 @@ body {
   text-align: left;
   transition: all 0.12s ease;
 }
-.option:hover { border-color: var(--accent); background: #f5f9ff; }
+.option:hover { border-color: var(--accent); background: var(--option-hover); }
 .option.selected {
   border-color: var(--accent);
-  background: #e7f0ff;
+  background: var(--accent-soft);
 }
 .option-letter {
   display: inline-flex;
@@ -269,11 +327,11 @@ body {
 }
 .btn.primary:hover:not(:disabled) { background: var(--accent-dark); }
 .btn.primary:disabled {
-  background: #c5d3e8;
+  background: var(--disabled);
   cursor: not-allowed;
 }
 .btn.secondary {
-  background: white;
+  background: var(--panel);
   color: var(--ink);
   border: 2px solid var(--border);
 }
@@ -284,7 +342,7 @@ body {
 .big-score {
   font-size: 64px;
   font-weight: 700;
-  color: var(--accent-dark);
+  color: var(--accent);
   line-height: 1;
   margin: 10px 0 4px;
 }
@@ -321,7 +379,7 @@ body {
   margin-bottom: 8px;
   border-radius: 10px;
   border-left: 4px solid var(--border);
-  background: #f9fbff;
+  background: var(--panel-soft);
 }
 .review li.correct { border-left-color: var(--ok); }
 .review li.wrong { border-left-color: var(--bad); }
